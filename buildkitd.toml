@@ -1,0 +1,9 @@
+
+# Test environment only.
+# Skip TLS certificate verification for these HTTPS registries.
+
+[registry."hts2-rg-dockerhub.jfrog.io"]
+  insecure = true
+
+[registry."hts2-rg-multi-docker.jfrog.io"]
+  insecure = true
