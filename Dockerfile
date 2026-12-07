@@ -1,14 +1,16 @@
 
 # syntax=docker/dockerfile:1
 
-# Select a base image according to the target architecture.
+# AMD64 - Ubuntu 20.04 from Artifactory Docker Remote
+FROM --platform=linux/amd64 \
+    hts2-rg-dockerhub.jfrog.io/ubuntu:20.04 AS base-amd64
+
+# ARM64 - Debian 11 from Artifactory Docker Remote
+FROM --platform=linux/arm64 \
+    hts2-rg-dockerhub.jfrog.io/debian:11 AS base-arm64
+
+# Select architecture-specific base stage
 ARG TARGETARCH
-
-FROM --platform=linux/amd64 ubuntu:20.04 AS base-amd64
-
-FROM --platform=linux/arm64 debian:11 AS base-arm64
-
-# Select the appropriate stage for each target platform.
 FROM base-${TARGETARCH} AS runtime
 
 ARG TARGETARCH
